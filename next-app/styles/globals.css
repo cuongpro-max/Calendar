@@ -1,0 +1,10 @@
+:root{--tet-red:#CE2027;--tet-gold:#FFD700}
+body{font-family:Inter,system-ui,Arial,Helvetica,sans-serif;margin:0;padding:24px;background:#fff9e3}
+.site-header{text-align:center;color:var(--tet-red);margin-bottom:20px}
+.grid-months{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.month-card{background:#fff;border:2px solid var(--tet-red);border-radius:12px;padding:12px;cursor:pointer}
+.month-header{font-weight:700;color:var(--tet-red);margin-bottom:8px}
+.modal-overlay{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6)}
+.modal-card{background:#fff;padding:20px;border-radius:12px;min-width:320px}
+.modal-close{position:absolute;right:18px;top:18px}
+.modal-canvas{position:fixed;inset:0;pointer-events:none}

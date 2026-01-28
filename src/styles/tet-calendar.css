@@ -1,0 +1,1708 @@
+/* ==========================
+   TET CALENDAR STYLES 2026
+   Thiết kế theo phong cách Tết truyền thống Việt Nam
+   ========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+
+:root {
+  --tet-red: #dc2626;
+  --tet-gold: #fbbf24;
+  --tet-pink: #fb7185;
+  --tet-jade: #10b981;
+  --tet-cream: #fef3c7;
+  --tet-dark-red: #991b1b;
+  --tet-light-red: #fee2e2;
+  --tet-purple: #9333ea;
+  --tet-blue: #3b82f6;
+  --tet-orange: #f97316;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Quicksand', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, var(--tet-cream) 0%, #fef9e7 100%);
+  overflow-x: hidden;
+}
+
+/* ==========================
+   MAIN CONTAINER
+   ========================== */
+
+.tet-calendar-app {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.tet-calendar-app.mounted {
+  opacity: 1;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================
+   PHÁO HOA
+   ========================== */
+
+.fireworks-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.firework {
+  position: absolute;
+  font-size: 3rem;
+  animation: fireworkExplode 2s ease-out infinite;
+}
+
+@keyframes fireworkExplode {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(20vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* ==========================
+   HOA RƠI
+   ========================== */
+
+.falling-flowers-container {
+  position: fixed;
+  top: -50px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.falling-flower {
+  position: absolute;
+  font-size: 2rem;
+  animation: flowerFall linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes flowerFall {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================
+   HEADER
+   ========================== */
+
+.tet-header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--tet-red) 0%, var(--tet-dark-red) 100%);
+  border-radius: 24px;
+  margin-bottom: 40px;
+  box-shadow: 0 20px 60px rgba(220, 38, 38, 0.3);
+  position: relative;
+  overflow: hidden;
+  animation: headerPulse 3s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.tet-header:hover {
+  transform: scale(1.02);
+}
+
+@keyframes headerPulse {
+
+  0%,
+  100% {
+    box-shadow: 0 20px 60px rgba(220, 38, 38, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 20px 80px rgba(220, 38, 38, 0.5);
+  }
+}
+
+.tet-header::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.05) 10px,
+      rgba(255, 255, 255, 0.05) 20px);
+  animation: headerPattern 20s linear infinite;
+}
+
+@keyframes headerPattern {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(50px, 50px);
+  }
+}
+
+.decoration-left,
+.decoration-right {
+  font-size: 2.5rem;
+  animation: float 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+.decoration-right {
+  animation-delay: 1.5s;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.main-title {
+  color: var(--tet-gold);
+  font-size: 3rem;
+  /* Reduced from 3.5rem */
+  font-weight: 700;
+  text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3);
+  margin: 20px 0;
+  animation: titleGlow 2s ease-in-out infinite alternate;
+  letter-spacing: 2px;
+}
+
+@keyframes titleGlow {
+  from {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3),
+      0 0 20px rgba(251, 191, 36, 0.5);
+  }
+
+  to {
+    text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.3),
+      0 0 40px rgba(251, 191, 36, 0.8);
+  }
+}
+
+.subtitle {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tet-wishes {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.wish-item {
+  background: var(--tet-gold);
+  color: var(--tet-red);
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  animation: wishBounce 1s ease-in-out infinite;
+  border: 3px solid white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.wish-item:hover {
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.wish-item:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.wish-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.wish-item:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes wishBounce {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+  }
+
+  50% {
+    transform: scale(1.1) rotate(2deg);
+  }
+}
+
+/* ==========================
+   CHÚ THÍCH NGÀY LỄ
+   ========================== */
+
+.legend-container {
+  background: white;
+  border-radius: 20px;
+  padding: 20px 30px;
+  margin: 0 auto 40px;
+  max-width: 900px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  border: 3px solid var(--tet-gold);
+  animation: legendSlideIn 0.8s ease-out;
+}
+
+@keyframes legendSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.legend-title {
+  color: var(--tet-red);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 15px;
+  background: var(--tet-cream);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.legend-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.legend-color.national {
+  background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.legend-color.tet {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  animation: pulse 2s ease-in-out infinite 0.2s;
+}
+
+.legend-color.special {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+  animation: pulse 2s ease-in-out infinite 0.4s;
+}
+
+.legend-color.memorial {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  animation: pulse 2s ease-in-out infinite 0.6s;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* ==========================
+   CLOUDS DECORATION
+   ========================== */
+
+.clouds {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cloud {
+  position: absolute;
+  font-size: 3rem;
+  opacity: 0.3;
+  animation: cloudFloat 30s linear infinite;
+}
+
+.cloud-1 {
+  top: 15%;
+  left: -10%;
+  animation-duration: 40s;
+}
+
+.cloud-2 {
+  top: 50%;
+  left: -10%;
+  animation-duration: 50s;
+  animation-delay: 10s;
+}
+
+.cloud-3 {
+  top: 80%;
+  left: -10%;
+  animation-duration: 45s;
+  animation-delay: 20s;
+}
+
+@keyframes cloudFloat {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(110vw);
+  }
+}
+
+/* ==========================
+   CALENDAR GRID
+   ========================== */
+
+/* ==========================
+   CALENDAR GRID
+   ========================== */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(10px, 3vw, 30px);
+  align-items: stretch;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+/* ==========================
+   MONTH CONTAINER
+   ========================== */
+
+.month-container {
+  background: white;
+  border-radius: 20px;
+  padding: 0 0 15px 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 520px;
+  max-height: 700px;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: cardSlideIn 0.6s ease-out backwards;
+  border: 3px solid var(--tet-gold);
+  position: relative;
+}
+
+
+
+.month-container:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.month-container:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.month-container:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.month-container:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.month-container:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.month-container:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.month-container:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.month-container:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+.month-container:nth-child(9) {
+  animation-delay: 0.9s;
+}
+
+.month-container:nth-child(10) {
+  animation-delay: 1s;
+}
+
+.month-container:nth-child(11) {
+  animation-delay: 1.1s;
+}
+
+.month-container:nth-child(12) {
+  animation-delay: 1.2s;
+}
+
+@keyframes cardSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9) rotateX(20deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+.month-container:hover {
+  transform: translateY(-10px) scale(1.03);
+  box-shadow: 0 25px 50px rgba(220, 38, 38, 0.3);
+  border-color: var(--tet-red);
+}
+
+/* ==========================
+   THEME BANNER
+   ========================== */
+
+.month-theme-banner {
+  width: 100%;
+  height: clamp(90px, 15vh, 130px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+  padding: 15px;
+  border-radius: 17px 17px 0 0;
+}
+
+.month-theme-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(45deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.1) 10px,
+      rgba(255, 255, 255, 0.1) 20px);
+  animation: bannerPattern 15s linear infinite;
+}
+
+@keyframes bannerPattern {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  100% {
+    transform: translate(40px, 40px);
+  }
+}
+
+.theme-icon {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  z-index: 1;
+  animation: themeIconFloat 3s ease-in-out infinite;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes themeIconFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+.theme-content {
+  z-index: 1;
+  text-align: left;
+}
+
+.theme-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+  margin-bottom: 5px;
+}
+
+.theme-description {
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  font-weight: 500;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.floating-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: particleFloat 4s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+  top: 20%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+  top: 60%;
+  left: 80%;
+  animation-delay: 1s;
+}
+
+.particle:nth-child(3) {
+  top: 40%;
+  left: 50%;
+  animation-delay: 2s;
+}
+
+@keyframes particleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* ==========================
+   MONTH HEADER
+   ========================== */
+
+.month-header {
+  background: linear-gradient(135deg, var(--tet-red) 0%, var(--tet-pink) 100%);
+  padding: clamp(10px, 1.5vw, 15px);
+  text-align: center;
+}
+
+.month-name {
+  color: white;
+  font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  letter-spacing: 1px;
+}
+
+/* ==========================
+   WEEKDAYS
+   ========================== */
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--tet-cream);
+  padding: 10px 5px;
+  gap: 2px;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 700;
+  color: var(--tet-dark-red);
+  font-size: 0.9rem;
+}
+
+.weekday.weekend {
+  color: var(--tet-red);
+}
+
+/* ==========================
+   DAYS GRID
+   ========================== */
+
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  padding: clamp(6px, 1vw, 10px);
+  gap: clamp(3px, 0.6vw, 5px);
+  background: #f9fafb;
+}
+
+/* ==========================
+   CALENDAR DAY
+   ========================== */
+
+.calendar-day {
+  width: 100%;
+  /* Force width to fill grid cell */
+  aspect-ratio: 1 / 1;
+  min-height: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: white;
+  border-radius: 6px;
+  padding: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  /* Ensure content doesn't spill */
+  animation: dayFadeIn 0.5s ease-out backwards;
+}
+
+@keyframes dayFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotateY(90deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotateY(0deg);
+  }
+}
+
+.calendar-day.empty {
+  background: transparent;
+  cursor: default;
+  animation: none;
+}
+
+.calendar-day:not(.empty):hover {
+  background: var(--tet-light-red);
+  transform: scale(1.15) rotate(3deg);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+  z-index: 10;
+}
+
+.calendar-day:not(.empty):active {
+  transform: scale(0.95);
+}
+
+.calendar-day.weekend {
+  background: #fef3c7;
+}
+
+.calendar-day.weekend:hover {
+  background: #fde68a;
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, var(--tet-red) 0%, var(--tet-pink) 100%);
+  animation: todayPulse 2s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+}
+
+@keyframes todayPulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+  }
+
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.8);
+  }
+}
+
+.calendar-day.today .solar-date,
+.calendar-day.today .lunar-date,
+.calendar-day.today .holiday-name {
+  color: white;
+  font-weight: 700;
+}
+
+/* Ngày lễ */
+.calendar-day.holiday {
+  position: relative;
+}
+
+.holiday-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-size: 1.2rem;
+  animation: badgeSpin 3s linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes badgeSpin {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(20deg) scale(1.2);
+  }
+}
+
+.calendar-day.national {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border: 2px solid var(--tet-red);
+}
+
+.calendar-day.tet {
+  background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+  border: 2px solid var(--tet-pink);
+}
+
+.calendar-day.special {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid var(--tet-gold);
+}
+
+.calendar-day.memorial {
+  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  border: 2px solid var(--tet-blue);
+}
+
+.calendar-day.holiday:hover {
+  transform: scale(1.2) rotate(5deg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.solar-date {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 0;
+}
+
+.lunar-date {
+  font-size: 0.6rem;
+  color: var(--tet-red);
+  font-weight: 500;
+}
+
+.holiday-name {
+  font-size: 0.45rem;
+  color: var(--tet-red);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 1px;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.calendar-day.weekend .solar-date {
+  color: var(--tet-red);
+}
+
+/* ==========================
+   MODAL CHI TIẾT NGÀY
+   ========================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: grid;
+  /* Switch to Grid for robust centering */
+  place-items: center;
+  /* Centers both horizontally and vertically */
+  z-index: 10000;
+  /* Ensure on top of everything */
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+.modal-overlay.light {
+  background: rgba(255, 240, 240, 0.2);
+  /* Very faint warm tint */
+  backdrop-filter: blur(2px);
+  /* Minimal blur */
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: modalSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 4px solid var(--tet-gold);
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: scale(0.7) translateY(-50px);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: var(--tet-red);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.modal-close:hover {
+  background: var(--tet-dark-red);
+  transform: rotate(90deg) scale(1.1);
+}
+
+.modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.modal-emoji {
+  font-size: 4rem;
+  margin-bottom: 10px;
+  animation: emojiRotate 3s ease-in-out infinite;
+}
+
+@keyframes emojiRotate {
+
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(-10deg);
+  }
+
+  75% {
+    transform: rotate(10deg);
+  }
+}
+
+.modal-header h2 {
+  color: var(--tet-red);
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.detail-item {
+  background: var(--tet-cream);
+  padding: 15px 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+  background: var(--tet-gold);
+  transform: translateX(5px);
+}
+
+.detail-label {
+  font-weight: 600;
+  color: var(--tet-dark-red);
+  font-size: 1.1rem;
+}
+
+.detail-value {
+  font-weight: 700;
+  color: var(--tet-red);
+  font-size: 1.2rem;
+}
+
+.detail-item.holiday-detail {
+  background: linear-gradient(135deg, var(--tet-pink) 0%, var(--tet-gold) 100%);
+  border: 2px solid var(--tet-red);
+  animation: holidayGlow 2s ease-in-out infinite;
+}
+
+.detail-item.holiday-detail .detail-label,
+.detail-item.holiday-detail .detail-value {
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes holidayGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(220, 38, 38, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(220, 38, 38, 0.8);
+  }
+}
+
+.modal-decoration {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 2rem;
+  margin-top: 10px;
+}
+
+.modal-decoration span {
+  animation: decorationBounce 1s ease-in-out infinite;
+}
+
+.modal-decoration span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.modal-decoration span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.modal-decoration span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes decorationBounce {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ==========================
+   CLICK CONFETTI
+   ========================== */
+
+.click-confetti {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 4rem;
+  pointer-events: none;
+  z-index: 10000;
+  animation: confettiExplode 1s ease-out;
+}
+
+@keyframes confettiExplode {
+  0% {
+    transform: translate(-50%, -50%) scale(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(3) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ==========================
+   FOOTER
+   ========================== */
+
+.tet-footer {
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: 60px;
+  background: linear-gradient(135deg, var(--tet-jade) 0%, #059669 100%);
+  border-radius: 20px;
+  color: white;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tet-footer:hover {
+  transform: scale(1.02);
+  box-shadow: 0 15px 40px rgba(16, 185, 129, 0.5);
+}
+
+.tet-footer p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.footer-decorations {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.footer-decorations span {
+  display: inline-block;
+  animation: footerBounce 1s ease-in-out infinite;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.footer-decorations span:hover {
+  transform: scale(1.5) rotate(20deg);
+}
+
+.footer-decorations span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.footer-decorations span:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.footer-decorations span:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.footer-decorations span:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.footer-decorations span:nth-child(5) {
+  animation-delay: 0.4s;
+}
+
+@keyframes footerBounce {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(10deg);
+  }
+}
+
+/* ==========================
+   RESPONSIVE
+   ========================== */
+
+@media (max-width: 768px) {
+  .calendar-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 0 10px;
+  }
+
+  .main-title {
+    font-size: 2.5rem;
+  }
+
+  .subtitle {
+    font-size: 1.2rem;
+  }
+
+  .tet-wishes {
+    gap: 15px;
+  }
+
+  .wish-item {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+  }
+
+  .month-theme-banner {
+    height: 150px;
+  }
+
+  .theme-icon {
+    font-size: 3.5rem;
+  }
+
+  .theme-title {
+    font-size: 1.2rem;
+  }
+
+  .theme-description {
+    font-size: 0.9rem;
+  }
+
+  .decoration-left,
+  .decoration-right {
+    font-size: 1.8rem;
+  }
+
+  .tet-footer p {
+    font-size: 1.2rem;
+  }
+
+  .footer-decorations {
+    font-size: 1.5rem;
+  }
+
+  .legend-items {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modal-content {
+    padding: 20px;
+  }
+
+  .modal-emoji {
+    font-size: 3rem;
+  }
+
+  .holiday-name {
+    font-size: 0.5rem;
+  }
+}
+
+
+
+/* ==========================
+   PRINT STYLES
+   ========================== */
+
+@media print {
+
+  .clouds,
+  .fireworks-container,
+  .falling-flowers-container,
+  .modal-overlay {
+    display: none;
+  }
+
+  .month-container {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+/* ==========================
+   ONBOARDING
+   ========================== */
+
+.onboarding-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.95), rgba(251, 191, 36, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(10px);
+}
+
+.onboarding-card {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: cardSlideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 4px solid var(--tet-gold);
+}
+
+.step-content h2 {
+  color: var(--tet-red);
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.step-content p {
+  font-size: 1.1rem;
+  color: #4b5563;
+  margin-bottom: 25px;
+}
+
+.step-content input {
+  width: 100%;
+  padding: 15px 20px;
+  font-size: 1.2rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f9fafb;
+}
+
+.step-content input:focus {
+  border-color: var(--tet-gold);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+}
+
+.next-btn {
+  margin-top: 30px;
+  background: linear-gradient(135deg, var(--tet-red) 0%, var(--tet-pink) 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+.next-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 15px 30px rgba(220, 38, 38, 0.4);
+}
+
+.next-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================
+   SCROLL HORSE
+   ========================== */
+
+.scroll-horse-container {
+  position: fixed;
+  bottom: 0px;
+  left: 0;
+  z-index: 9999;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+  width: 100px;
+  height: 80px;
+  will-change: left;
+}
+
+.horse-img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.3));
+}
+
+.horse-speech-bubble {
+  position: absolute;
+  top: -40px;
+  left: 20px;
+  background: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease;
+}
+
+.horse-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 10px;
+  border-width: 5px 5px 0;
+  border-style: solid;
+  border-color: white transparent;
+}
+
+/* ==========================
+   RED ENVELOPE MODAL
+   ========================== */
+
+.red-envelope-card {
+  position: relative;
+  /* Keep relative for children absolute positioning if needed */
+  width: 350px;
+  max-width: 90vw;
+  min-height: auto;
+  max-height: 90vh;
+  margin: 0;
+  /* Let grid center it */
+  background: linear-gradient(135deg, #d00000 0%, #b30000 100%);
+  border-radius: 20px;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  z-index: 10001;
+  border: 2px solid #ffd700;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.red-envelope-card.open {
+  background: white;
+  min-height: auto;
+  padding: 0;
+  cursor: default;
+  transform: scale(1.05);
+}
+
+.envelope-cover {
+  text-align: center;
+  color: #ffd700;
+  padding: 20px;
+}
+
+.envelope-decor {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
+}
+
+.click-hint {
+  font-size: 2rem;
+  margin-top: 30px;
+  animation: bounce 1s infinite;
+}
+
+.envelope-content {
+  padding: 30px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.envelope-content.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.content-header h2 {
+  color: #d00000;
+  margin: 10px 0;
+}
+
+.day-badge {
+  background: #d00000;
+  color: white;
+  display: inline-block;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.wish-box {
+  padding: 20px;
+  border: 2px dashed #ffd700;
+  border-radius: 10px;
+  margin: 10px 0;
+  background: #fffbe6;
+}
+
+.big-wish {
+  font-size: 1.5rem;
+  color: #d00000;
+  font-weight: bold;
+}
+
+.advice-box {
+  background: #f0fdf4;
+  padding: 15px;
+  border-radius: 8px;
+  border-left: 4px solid #10b981;
+  text-align: left;
+}
+
+.advice-box span {
+  font-weight: bold;
+  color: #059669;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.coins-falling span {
+  font-size: 2rem;
+  display: inline-block;
+  animation: drop 2s ease infinite;
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+}
+
+/* Locked Future Days */
+.calendar-day.future {
+  position: relative;
+}
+
+.calendar-day.future .solar-date,
+.calendar-day.future .lunar-date,
+.calendar-day.future .holiday-name,
+.calendar-day.future .holiday-badge {
+  opacity: 0.3;
+  filter: blur(2px);
+  transition: all 0.3s ease;
+}
+
+.calendar-day.future::before {
+  content: '🔒';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  z-index: 5;
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+
+.calendar-day.future:hover .solar-date,
+.calendar-day.future:hover .lunar-date,
+.calendar-day.future:hover .holiday-name,
+.calendar-day.future:hover .holiday-badge {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.calendar-day.future:hover::before {
+  transform: translate(-50%, -50%) scale(1.2);
+  opacity: 0;
+}
+
+/* Today Button */
+.today-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, var(--tet-red), var(--tet-pink));
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 25px;
+  font-weight: bold;
+  box-shadow: 0 10px 25px rgba(220, 38, 38, 0.4);
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.today-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(220, 38, 38, 0.6);
+}
+
+/* ==========================
+   SPECIAL EFFECTS LAYERING
+   ========================== */
+
+.fireworks-container,
+.falling-flowers-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  /* Allow clicks to pass through to modal */
+  z-index: 20000 !important;
+  /* Force above modal (10000) */
+  overflow: hidden;
+}
+
+/* ==========================
+   FIRE HORSE ANIMATION
+   ========================== */
+
+#fire-horse-layer {
+  position: fixed;
+  top: 0;
+  /* Anchor container at top */
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 15000;
+  overflow: hidden;
+}
+
+.fire-horse {
+  position: absolute;
+  top: 0;
+  /* Run at very top of page */
+  left: -200px;
+  /* Start from Left */
+  right: auto;
+  width: 250px;
+  height: auto;
+  mix-blend-mode: darken;
+  animation: horseRun 6s ease-in-out forwards;
+}
+
+#fire-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes horseRun {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(100vw + 400px));
+  }
+
+  /* Move Right */
+}
